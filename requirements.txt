@@ -1,62 +1,60 @@
 # Core Discord bot dependencies
-discord.py
-py-cord
+discord.py>=2.3.2,<3.0.0
 
 # Music streaming
-wavelink
-yt-dlp
-spotipy
-soundcloud-py
+wavelink>=3.0.0,<4.0.0
+yt-dlp>=2023.10.13
+spotipy>=2.23.0
+soundcloud-py>=0.5.5
 
 # Audio processing
-PyNaCl
-ffmpeg-python
-pydub
+PyNaCl>=1.5.0
+ffmpeg-python>=0.2.0
+pydub>=0.25.1
 
 # Database
-aiosqlite
-asyncpg
-sqlalchemy
+aiosqlite>=0.19.0
+asyncpg>=0.29.0
+sqlalchemy>=2.0.0,<3.0.0
 
 # Redis cache
-redis
-aioredis
+redis>=5.0.0
+aioredis>=2.0.1
 
 # Web dashboard
-aiohttp
-aiohttp-cors
-aiohttp-session
-jinja2
-aiofiles
+aiohttp>=3.9.0
+aiohttp-cors>=0.7.0
+aiohttp-session>=2.12.0
+jinja2>=3.1.0
+aiofiles>=23.2.0
 
-# API clients
-aiohttp
-requests
-beautifulsoup4
-lxml
+# HTTP clients and web scraping
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
 
 # Utilities
-python-dotenv
-colorlog
-humanize
-python-dateutil
-pytz
+python-dotenv>=1.0.0
+colorlog>=6.7.0
+humanize>=4.8.0
+python-dateutil>=2.8.2
+pytz>=2023.3
 
 # Performance
-uvloop
-aiocache
-cachetools
+uvloop>=0.19.0; sys_platform != 'win32'
+aiocache>=0.12.0
+cachetools>=5.3.0
 
 # Lyrics
-lyricsgenius
+lyricsgenius>=3.0.1
 
 # Analytics and monitoring
-psutil
-py-cpuinfo
+psutil>=5.9.0
+py-cpuinfo>=9.0.0
 
 # Development tools (optional, move to requirements-dev.txt in production)
-pytest
-pytest-asyncio
-black
-flake8
-mypy
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+black>=23.9.0
+flake8>=6.1.0
+mypy>=1.5.0
