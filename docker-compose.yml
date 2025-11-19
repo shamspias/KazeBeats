@@ -43,6 +43,7 @@ services:
       - kazebeats-network
     depends_on:
       - redis
+      - lavalink
     healthcheck:
       test: [ "CMD", "python", "-c", "import requests; requests.get('http://localhost:${WEB_PORT:-8080}/health')" ]
       interval: 30s
@@ -60,6 +61,25 @@ services:
     networks:
       - kazebeats-network
     command: redis-server --appendonly yes
+
+  lavalink:
+    image: fredboat/lavalink:latest
+    container_name: ${CONTAINER_NAME:-kazebeats}-lavalink
+    restart: ${RESTART_POLICY:-unless-stopped}
+    environment:
+      - SERVER_PORT=2333
+      - LAVALINK_SERVER_PASSWORD=youshallnotpass
+    volumes:
+      - ./lavalink/application.yml:/opt/Lavalink/application.yml:ro
+    ports:
+      - "2333:2333"
+    networks:
+      - kazebeats-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:2333"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
 networks:
   kazebeats-network:

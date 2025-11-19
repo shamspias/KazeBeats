@@ -16,6 +16,10 @@ from bot.config import BotColors, BotEmojis, PLATFORM_CONFIG, EFFECT_PRESETS
 from core.queue_manager import QueueManager
 from core.search_engine import SearchEngine
 from utils.helpers import format_duration, create_progress_bar
+from utils.logger import setup_logger
+
+# Setup logger
+logger = setup_logger('Music')
 
 
 class MusicPlayer(wavelink.Player):
@@ -71,7 +75,7 @@ class Music(commands.Cog):
     @commands.Cog.listener()
     async def on_wavelink_node_ready(self, payload: wavelink.NodeReadyEventPayload):
         """Node ready event"""
-        self.bot.logger.info(f"Wavelink node {payload.node.identifier} ready")
+        logger.info(f"Wavelink node {payload.node.identifier} ready")
 
     @commands.Cog.listener()
     async def on_wavelink_track_start(self, payload: wavelink.TrackStartEventPayload):
